@@ -1,3 +1,9 @@
+---
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import "../styles/base.css";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -8,7 +14,11 @@
 		<title>Astro Basics</title>
 	</head>
 	<body>
-		<slot />
+		<Navbar />
+		<main class="container content-container">
+			<slot />
+		</main>
+		<Footer />
 	</body>
 </html>
 
@@ -19,4 +29,19 @@
 		width: 100%;
 		height: 100%;
 	}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+ 
+.content-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-wrap: pretty;
+  gap: 1rem;
+}
 </style>
