@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const cookies = await getCollection('cookies');
+cookies.forEach(cookie => console.log(cookie))
+---
+ 
+<Layout>
+<h1>Delicious Cookies</h1>
+<ul>
+    {cookies.map((cookie: CollectionEntry<"cookies">) => (
+         <li>
+        <div >{cookie.data.name}</div>
+        <div>{cookie.data.price}</div>
+        <p >{cookie.data.flavour}</p>
+        <p >{cookie.data.description}</p>
+         <a href={`./cookies/${cookie.id}`}> Go</a> 
+    </li>
+    ))
+ 
+    }
+</ul>
+</Layout>
+ 
