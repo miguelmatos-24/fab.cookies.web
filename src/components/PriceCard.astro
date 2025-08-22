@@ -1,17 +1,22 @@
 ---
+import type { loadRenderers } from "astro:container";
+import AddToCartForm from "./AddToCartForm";
+
 interface Props {
-  price: string;
+  cookie: any;
 }
 
-const { price } = Astro.props;
+const { cookie } = Astro.props;
 ---
 
 <div class="card">
   <div>
     <p>Total price</p>
-    <p><strong>{price}</strong></p>
+    <p><strong>{cookie.price}</strong></p>
   </div>
-  <button>Add to Cart</button>
+  <AddToCartForm item={cookie} client:load>
+    <button type="submit">Add to Cart</button>
+  </AddToCartForm>
 </div>
 
 <style>
@@ -28,22 +33,22 @@ const { price } = Astro.props;
     align-items: center;
   }
 
-  button{
+  button {
     width: auto;
     text-align: center;
-    background: #C46D1B;
+    background: #c46d1b;
     border-radius: 10px;
     border: none;
     font-size: large;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     padding: 10px;
     letter-spacing: 0.05em;
-    color:#ffebc5;
+    color: #ffebc5;
   }
 
-      @media screen and (max-width: 768px) {
-      .card{
-        width: 300px;
-      }
+  @media screen and (max-width: 768px) {
+    .card {
+      width: 300px;
     }
+  }
 </style>

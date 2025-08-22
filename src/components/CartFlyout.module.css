@@ -1,0 +1,30 @@
+.container {
+  position: fixed;
+  right: 0;
+  top: clamp(2.44rem, 2.38vw + 1.85rem, 3.75rem);
+  height: 100vh;
+  background: hsl(17, 20%, 94%);
+  padding-inline: 2rem;
+  min-width: min(90vw, 300px);
+  border-left: 3px solid hsl(17, 20%, 88%);
+  z-index: 100;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.listItem {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.listItem * {
+  margin-block: 0.3rem;
+}
+
+.listItemImg {
+  width: 4rem;
+}

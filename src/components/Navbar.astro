@@ -1,4 +1,6 @@
 ---
+import CartFlyoutToggle from "./CartFlyOutToggle";
+
 const links = [
   { href: "/", text: "Home" },
   { href: "/about", text: "About" },
@@ -17,6 +19,7 @@ const links = [
       ))
     }
   </ul>
+  <CartFlyoutToggle client:load />
 </nav>
 
 <script type="module">
