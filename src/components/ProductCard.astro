@@ -1,0 +1,103 @@
+---
+import { Image } from "astro:assets";
+interface Props {
+  name: string;
+  price: string;
+  flavour: string[];
+  imageUrl: string;
+  id: string;
+}
+
+const { name, price, flavour, imageUrl, id } = Astro.props;
+
+const [first, rest] = name.split(/ (.+)/);
+---
+
+<a href=`./cookies/${id}`>
+  <div class="card">
+    <div class="card-header">
+      <div class="flavours">
+        {flavour.map((flav) => <p> {flav}</p>)}
+      </div>
+      <p>{price}</p>
+    </div>
+
+    <Image
+      class="image"
+      width={300}
+      height={300}
+      quality={100}
+      src={imageUrl}
+      alt="triple-chocolate"
+    />
+    <div class="cookie-name">
+      <h1>
+        {first}{
+          rest && (
+            <>
+              <br />
+              {rest}
+            </>
+          )
+        }
+      </h1>
+    </div>
+  </div>
+</a>
+
+<style>
+  .card {
+    background-color: #ffebc5;
+    width: 400px;
+    height: auto;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .image {
+    border-radius: 10px;
+  }
+
+  .flavours {
+    display: flex;
+    gap: 1rem;
+
+    p {
+      background-color: #00000015;
+      border-radius: 10px;
+      padding: 0 0.7rem;
+    }
+  }
+
+  .cookie-name {
+    text-align: center;
+    line-height: 2.5rem;
+    h1 {
+      font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        Segoe UI,
+        Roboto,
+        Helvetica Neue,
+        Arial,
+        Noto Sans,
+        sans-serif,
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        Segoe UI Symbol,
+        "Noto Color Emoji";
+    }
+  }
+</style>
