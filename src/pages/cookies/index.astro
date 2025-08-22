@@ -1,36 +1,44 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
 
-const cookies = await getCollection('cookies');
-
+const cookies = await getCollection("cookies");
 ---
- 
+
 <Layout>
-    <main class="container">
-<h1>Delicious Cookies</h1>
-<ul>
-    {cookies.map((cookie: CollectionEntry<"cookies">) => (
-         <li>
-        <div >{cookie.data.name}</div>
-        <div>{cookie.data.price}</div>
-        <p >{cookie.data.flavour}</p>
-        <p >{cookie.data.description}</p>
-         <a href={`./cookies/${cookie.id}`}> Go</a> 
-    </li>
-    ))
- 
-    }
-</ul>
-</main>
+  <main class="container">
+    <div class="cookie-grid">
+      {
+        cookies.map((cookie) => (
+          <ProductCard
+            name={cookie.data.name}
+            price={cookie.data.price}
+            imageUrl={cookie.data.imageUrl!}
+            flavour={cookie.data.flavour}
+            id={cookie.id}
+          />
+        ))
+      }
+    </div>
+  </main>
 </Layout>
 
- <style>
-.container {
-  width: 100%;
-  margin-top: 100px;
-}
- 
+<style>
+  .container {
+    width: 100%;
+    margin-top: 100px;
+  }
 
+  .cookie-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 1rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    .cookie-grid {
+      grid-template-columns: auto;
+    }
+  }
 </style>
