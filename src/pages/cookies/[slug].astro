@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const cookies = await getCollection("cookies");
+  return cookies.map((cookie: CollectionEntry<"cookies">) => ({
+    params: { slug: cookie.id },
+    props: { cookie },
+  }));
+};
+
+const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
+---
+
+<Layout>
+  <main class="container">
+    <div class="cookie-details">
+      <div class="description">
+        <h1>{cookie.data.name}</h1>
+        <p>{cookie.data.description}</p>
+      </div>
+      <Image
+        class="image"
+        width={600}
+        height={400}
+        quality={100}
+        src={cookie.data.imageUrl!}
+        alt="triple-chocolate"
+      />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .container {
+    width: 100%;
+    margin-top: 100px;
+  }
+
+  .cookie-details {
+    display: flex;
+    flex-direction: row;
+    justify-content:start;
+  }
+  .description{
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    gap: 2rem;
+     color:#ffebc5;
+  }
+
+   h1 {
+    font-size: 50px;
+    line-height: 6rem;
+    color:#ffebc5;
+  }
+</style>
