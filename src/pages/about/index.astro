@@ -8,26 +8,26 @@ import { Image } from "astro:assets";
     <h1>Welcome to<br /> Delicious Cookies</h1>
     <h2>Where sweetness is always in the air!</h2>
     <div class="about">
-     <Image
-      src="/assets/kitchen.png"
-      width={400}
-      height={300}
-      alt="best cookies"
-      quality={100}
-    />
-    <p>
-      At Delicious Cookies, we believe that every bite should bring joy. What
-      started as a passion for baking in a cozy kitchen has grown into a place
-      where cookie lovers can find the perfect treat for any moment.
-      We use only the finest ingredients, combining traditional recipes with a
-      touch of creativity to craft cookies that are soft, chewy, and packed with
-      flavor.
-      Whether you’re looking for a classic chocolate chip, a unique seasonal
-      flavor, or a gift to make someone’s day sweeter, we’ve got something baked
-      just for you. For us, cookies are more than just desserts – they’re little
-      moments of happiness meant to be shared. That’s why we pour love into
-      every batch, so you can taste the difference from the very first bite.
-    </p>
+      <Image
+        src="/assets/kitchen.png"
+        width={400}
+        height={300}
+        alt="best cookies"
+        quality={100}
+      />
+      <p>
+        At Delicious Cookies, we believe that every bite should bring joy. What
+        started as a passion for baking in a cozy kitchen has grown into a place
+        where cookie lovers can find the perfect treat for any moment. We use
+        only the finest ingredients, combining traditional recipes with a touch
+        of creativity to craft cookies that are soft, chewy, and packed with
+        flavor. Whether you’re looking for a classic chocolate chip, a unique
+        seasonal flavor, or a gift to make someone’s day sweeter, we’ve got
+        something baked just for you. For us, cookies are more than just
+        desserts – they’re little moments of happiness meant to be shared.
+        That’s why we pour love into every batch, so you can taste the
+        difference from the very first bite.
+      </p>
     </div>
   </main>
 </Layout>
@@ -56,10 +56,23 @@ import { Image } from "astro:assets";
     margin-bottom: 20px;
     margin-top: 20px;
   }
-  .about{
+  .about {
     display: flex;
-    gap:1rem;
+    gap: 1rem;
     justify-content: center;
     align-items: center;
+  }
+  @media screen and (max-width: 768px) {
+    .about {
+      flex-direction: column;
+    }
+    h1 {
+      font-size: 50px;
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+    h2 {
+      font-size: 25px;
+    }
   }
 </style>
