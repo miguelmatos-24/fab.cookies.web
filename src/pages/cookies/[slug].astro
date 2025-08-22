@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import PriceCard from "../../components/PriceCard.astro";
@@ -19,6 +19,7 @@ const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
 
 <Layout>
   <main class="container">
+    <div class="cookie">
     <div class="cookie-details">
       <div class="description">
         <h1>{cookie.data.name}</h1>
@@ -31,9 +32,11 @@ const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
         quality={100}
         src={cookie.data.imageUrl!}
         alt="triple-chocolate"
+        class="image"
       />
     </div>
-    <PriceCard price={cookie.data.price}/>
+    <PriceCard price={cookie.data.price} />
+</div>
   </main>
 </Layout>
 
@@ -41,27 +44,46 @@ const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
   .container {
     width: 100%;
     margin-top: 80px;
-    display: flex;
+
+  }
+  .cookie{
+   display: flex;
     flex-direction: column;
     align-items: center;
   }
-
   .cookie-details {
     display: flex;
     flex-direction: row;
-    justify-content:start;
+    justify-content: start;
   }
-  .description{
+  .description {
     display: flex;
     flex-direction: column;
     align-self: center;
     gap: 2rem;
-    color:#ffebc5;
+    color: #ffebc5;
   }
 
-   h1 {
+  h1 {
     font-size: 50px;
     line-height: 6rem;
-    color:#ffebc5;
+    color: #ffebc5;
+  }
+
+  @media screen and (max-width: 768px) {
+    .cookie-details {
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      text-align: center;
+      justify-content: center;
+      
+    }
+    .image{
+      width: 300px;
+      height: 300px;
+    }
   }
 </style>
