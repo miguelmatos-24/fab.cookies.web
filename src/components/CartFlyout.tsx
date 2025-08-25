@@ -36,7 +36,7 @@ export default function CartFlyout() {
             <p>Total:</p>
             <p>{total}€</p>
           </div>
-          <button className={styles.checkoutButton}>Checkout</button>
+          <button className={styles.checkoutButton}><a href="/checkout">Checkout</a></button>
         </div>
       </div>
     </aside>
