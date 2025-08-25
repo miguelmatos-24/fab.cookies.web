@@ -1,70 +1,70 @@
 {
   "caramel-bliss": {
     "name": "Caramel Bliss",
-    "price": "10€",
+    "price": "10",
     "flavour": ["caramel", "sea salt"],
     "description": "Chewy caramel cookies with a touch of sea salt for a perfect balance of sweet and savory.",
     "imageUrl": "/assets/caramel-bliss.png"
   },
   "mint-choco-chip": {
     "name": "Mint Choco Chip",
-    "price": "11€",
+    "price": "11",
     "flavour": ["mint", "chocolate"],
     "description": "Refreshing mint cookies loaded with chocolate chips for a cool, sweet bite.",
     "imageUrl": "/assets/chocolate-mint-chip.png"
   },
   "oat-cranberry": {
     "name": "Oat Cranberry",
-    "price": "9€",
+    "price": "9",
     "flavour": ["oat", "cranberry"],
     "description": "Wholesome oatmeal cookies with tangy dried cranberries baked to chewy perfection.",
     "imageUrl": "/assets/oat-cranberry.png"
   },
   "lemon-zest": {
     "name": "Lemon Zest",
-    "price": "8€",
+    "price": "8",
     "flavour": ["lemon"],
     "description": "Bright and zesty lemon cookies with a light, refreshing flavor and soft texture.",
     "imageUrl": "/assets/lemon-zest.png"
   },
   "peanut-choco-crunch": {
     "name": "Peanut Choco Crunch",
-    "price": "12€",
+    "price": "12",
     "flavour": ["peanut butter", "chocolate"],
     "description": "A crunchy blend of peanut butter and chocolate chunks, a classic flavor duo loved by all.",
     "imageUrl": "/assets/peanut_choco_crunch.png"
   },
   "ginger-spice": {
     "name": "Ginger Spice",
-    "price": "8€",
+    "price": "8",
     "flavour": ["ginger", "cinnamon"],
     "description": "Warm and spiced ginger cookies with a hint of cinnamon, perfect for cozy evenings.",
     "imageUrl": "/assets/ginger.png"
   },
   "matcha-dream": {
     "name": "Matcha Dream",
-    "price": "13€",
+    "price": "13",
     "flavour": ["matcha", "white chocolate"],
     "description": "Earthy matcha cookies balanced with creamy white chocolate chunks for a unique taste.",
     "imageUrl": "/assets/matcha.png"
   },
   "coffee-crisp": {
     "name": "Coffee Crisp",
-    "price": "11€",
+    "price": "11",
     "flavour": ["coffee", "dark chocolate"],
     "description": "Bold coffee-infused cookies with rich dark chocolate for a grown-up indulgence.",
     "imageUrl": "/assets/coffee-chocolate.png"
   },
   "honey-almond": {
     "name": "Honey Almond",
-    "price": "10€",
+    "price": "10",
     "flavour": ["honey", "almond"],
     "description": "Sweet honey cookies with crunchy almond slivers, baked golden and fragrant.",
     "imageUrl": "/assets/honey-almond.png"
   },
   "coconut-paradise": {
     "name": "Coconut Paradise",
-    "price": "9€",
+    "price": "9",
     "flavour": ["coconut", "vanilla"],
     "description": "Light coconut cookies with a subtle vanilla note, transporting you to a tropical paradise.",
     "imageUrl": "/assets/coconut-paradise.png"

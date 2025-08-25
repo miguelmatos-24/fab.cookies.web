@@ -15,6 +15,8 @@ export const cartItems = map<Record<string, CartItem>>({});
 
 export const cartCounter = atom(0);
 
+export const totalCart = atom(0);
+
 export function addCartItem({ name, price, imageUrl }: CartItemDisplayInfo) {
   const existingEntry = cartItems.get()[name];
   if (existingEntry) {
@@ -23,6 +25,7 @@ export function addCartItem({ name, price, imageUrl }: CartItemDisplayInfo) {
       quantity: existingEntry.quantity + 1,
     });
     cartCounter.set(cartCounter.get() + 1);
+    totalCart.set(totalCart.get() + parseInt(price))
   } else {
     cartItems.setKey(name, {
       name,
@@ -31,5 +34,6 @@ export function addCartItem({ name, price, imageUrl }: CartItemDisplayInfo) {
       quantity: 1,
     });
     cartCounter.set(cartCounter.get() + 1);
+    totalCart.set(totalCart.get() + parseInt(price))
   }
 }
