@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
 body {
   font-family: sans-serif;
   line-height: 1.6;

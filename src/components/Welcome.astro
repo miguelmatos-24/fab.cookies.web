@@ -7,8 +7,8 @@ import { Image } from "astro:assets";
     <Image
       id="background"
       src="/assets/welcomeImage.png"
-      width={300}
-      height={300}
+      width={350}
+      height={350}
       alt="best cookies"
       quality={100}
     />
@@ -16,7 +16,7 @@ import { Image } from "astro:assets";
   <main>
     <section id="welcome">
       <h2>welcome to</h2>
-      <h1>DELICIOUS<br/> COOKIES</h1>
+      <h1>DELICIOUS<br /> COOKIES</h1>
       <section id="links">
         <a href="/cookies" class="button">ORDER NOW</a>
       </section>
@@ -37,6 +37,7 @@ import { Image } from "astro:assets";
   #container {
     height: 100%;
     color: #ffebc5;
+    overflow-y: auto;
   }
 
   main {
@@ -51,7 +52,6 @@ import { Image } from "astro:assets";
     flex-direction: column;
     justify-content: center;
     z-index: 2;
-
   }
 
   h1 {
@@ -68,21 +68,20 @@ import { Image } from "astro:assets";
     transition: color 0.2s;
   }
 
-
   a.button {
-	  margin-top: 26.5px;
+    margin-top: 26.5px;
     text-align: center;
-    background: #C46D1B;
+    background: #c46d1b;
     border-radius: 10px;
     font-size: large;
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 700;
     letter-spacing: 0.05em;
-    color:#ffebc5;
+    color: #ffebc5;
   }
 
   h2 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.2em;
@@ -96,21 +95,21 @@ import { Image } from "astro:assets";
       display: flex;
       flex-direction: column;
     }
-	#background{
-		object-fit: cover;
-	}
+    #background {
+      object-fit: cover;
+    }
 
     h1 {
       font-size: 50px;
-	  line-height: 1;
-	  margin-top: 15px;
-	  margin-bottom: 15px;
+      line-height: 1;
+      margin-top: 15px;
+      margin-bottom: 15px;
     }
-	h2{
-		font-size: 25px;
-	}
-	a.button{
-		font-size: medium;
-	}
+    h2 {
+      font-size: 25px;
+    }
+    a.button {
+      font-size: medium;
+    }
   }
 </style>
