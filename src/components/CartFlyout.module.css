@@ -43,6 +43,23 @@
   background: #c46d1b;
   border: none;
   border-radius: 10px;
-  color: #ffebc5;
   padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  a{
+    text-decoration: none;
+    color: #ffebc5;
+  }
+}
+
+
+.total{
+  border-top: dashed;
+  border-width: 0.5px;
+  width: 100%;
+}
+
+.subTotal{
+  display: flex;
+  justify-content: space-between;
 }

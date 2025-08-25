@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="container">
+    <form>
+      <h1>Checkout</h1>
+        <input id="first_name" name="first_name" required type="text" placeholder="First Name"/>
+        <input id="last_name" name="last_name" required type="text" placeholder="Last Name"/>
+        <input id="email" name="email" required type="email" placeholder="Email"/>
+        <input id="city" name="city" required type="text" placeholder="City"/>
+        <input id="street" name="street" required type="text" placeholder="Street"/>
+        <input id="postal" name="postal" required type="text" placeholder="Postal Code"/>
+      <button type="submit">Pay Now</button>
+    </form>
+  </main>
+</Layout>
+
+<style>
+  .container {
+    margin-top: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  h1 {
+    text-align: center;
+    color: #c46d1b;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    width: 500px;
+    height: auto;
+    margin-top: 100px;
+    background-color: #ffebc5;
+    border-radius: 10px;
+    box-shadow: 10px;
+    
+  }
+  input{
+    height: 30px;
+    border:none;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  button {
+    width: 100%;
+    text-align: center;
+    background: #c46d1b;
+    border-radius: 10px;
+    border: none;
+    font-size: large;
+    padding: 5px;
+    letter-spacing: 0.05em;
+    color: #ffebc5;
+  }
+</style>

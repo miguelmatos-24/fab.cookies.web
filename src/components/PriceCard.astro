@@ -12,7 +12,7 @@ const { cookie } = Astro.props;
 <div class="card">
   <div>
     <p>Total price</p>
-    <p><strong>{cookie.price}</strong></p>
+    <p><strong>{cookie.price}€</strong></p>
   </div>
   <AddToCartForm item={cookie} client:load>
     <button type="submit">Add to Cart</button>
