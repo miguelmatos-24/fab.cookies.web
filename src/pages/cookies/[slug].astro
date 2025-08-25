@@ -20,23 +20,23 @@ const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
 <Layout>
   <main class="container">
     <div class="cookie">
-    <div class="cookie-details">
-      <div class="description">
-        <h1>{cookie.data.name}</h1>
-        <p>{cookie.data.description}</p>
+      <div class="cookie-details">
+        <div class="description">
+          <h1>{cookie.data.name}</h1>
+          <p>{cookie.data.description}</p>
+        </div>
+        <Image
+          class="image"
+          width={600}
+          height={400}
+          quality={100}
+          src={cookie.data.imageUrl!}
+          alt="triple-chocolate"
+          class="image"
+        />
       </div>
-      <Image
-        class="image"
-        width={600}
-        height={400}
-        quality={100}
-        src={cookie.data.imageUrl!}
-        alt="triple-chocolate"
-        class="image"
-      />
+      <PriceCard cookie={cookie.data} />
     </div>
-    <PriceCard price={cookie.data.price} />
-</div>
   </main>
 </Layout>
 
@@ -44,10 +44,9 @@ const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
   .container {
     width: 100%;
     margin-top: 80px;
-
   }
-  .cookie{
-   display: flex;
+  .cookie {
+    display: flex;
     flex-direction: column;
     align-items: center;
   }
@@ -79,9 +78,8 @@ const { cookie } = Astro.props as { cookie: CollectionEntry<"cookies"> };
     .container {
       text-align: center;
       justify-content: center;
-      
     }
-    .image{
+    .image {
       width: 300px;
       height: 300px;
     }
