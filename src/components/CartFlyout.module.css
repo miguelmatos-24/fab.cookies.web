@@ -2,12 +2,15 @@
   position: fixed;
   right: 0;
   top: clamp(2.44rem, 2.38vw + 1.85rem, 3.75rem);
-  height: 100vh;
-  background: hsl(17, 20%, 94%);
-  padding-inline: 2rem;
-  min-width: min(90vw, 300px);
-  border-left: 3px solid hsl(17, 20%, 88%);
+  height: 80vh;
+  background-color: #ffebc5;
+  min-width: min(90vw, 270px);
   z-index: 100;
+  border-radius: 10px 0 0 10px;
+  padding: 1rem;
+  box-shadow: -6px 6px 9px -6px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: -6px 6px 9px -6px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: -6px 6px 9px -6px rgba(0, 0, 0, 0.75);
 }
 
 .list {
@@ -27,4 +30,19 @@
 
 .listItemImg {
   width: 4rem;
+}
+
+.checkoutLayout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.checkoutButton {
+  background: #c46d1b;
+  border: none;
+  border-radius: 10px;
+  color: #ffebc5;
+  padding: 10px;
 }

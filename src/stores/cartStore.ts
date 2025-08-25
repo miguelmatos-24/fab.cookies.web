@@ -3,39 +3,33 @@ import { atom, map } from "nanostores";
 export const isCartOpen = atom(false);
 
 export type CartItem = {
-  id: string;
   name: string;
   price: string;
   imageUrl: string;
   quantity: number;
 };
 
-export type CartItemDisplayInfo = Pick<
-  CartItem,
-  "id" | "name" | "imageUrl" | "price"
->;
+export type CartItemDisplayInfo = Pick<CartItem, "name" | "imageUrl" | "price">;
 
 export const cartItems = map<Record<string, CartItem>>({});
 
-export function addCartItem({
-  id,
-  name,
-  price,
-  imageUrl,
-}: CartItemDisplayInfo) {
-  const existingEntry = cartItems.get()[id];
+export const cartCounter = atom(0);
+
+export function addCartItem({ name, price, imageUrl }: CartItemDisplayInfo) {
+  const existingEntry = cartItems.get()[name];
   if (existingEntry) {
-    cartItems.setKey(id, {
+    cartItems.setKey(name, {
       ...existingEntry,
       quantity: existingEntry.quantity + 1,
     });
+    cartCounter.set(cartCounter.get() + 1);
   } else {
-    cartItems.setKey(id, {
-      id,
+    cartItems.setKey(name, {
       name,
       price,
       imageUrl,
       quantity: 1,
     });
+    cartCounter.set(cartCounter.get() + 1);
   }
 }

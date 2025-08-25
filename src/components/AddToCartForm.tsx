@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import type { CartItemDisplayInfo } from "../stores/cartStore";
-import { addCartItem, isCartOpen } from "../stores/cartStore";
+import { addCartItem } from "../stores/cartStore";
 
 type Props = {
   item: CartItemDisplayInfo;
@@ -10,7 +10,6 @@ type Props = {
 export default function AddToCartForm({ item, children }: Props) {
   function addToCart(e: SubmitEvent) {
     e.preventDefault();
-    isCartOpen.set(true);
     addCartItem(item);
   }
 

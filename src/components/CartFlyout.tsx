@@ -8,25 +8,29 @@ export default function CartFlyout() {
 
   return (
     <aside hidden={!$isCartOpen} className={styles.container}>
-      {Object.values($cartItems).length ? (
-        <ul className={styles.list} role="list">
-          {Object.values($cartItems).map((cartItem) => (
-            <li className={styles.listItem}>
-              <img
-                className={styles.listItemImg}
-                src={cartItem.imageUrl}
-                alt={cartItem.name}
-              />
-              <div>
-                <h3>{cartItem.name}</h3>
-                <p>Quantity: {cartItem.quantity}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>Your cart is empty!</p>
-      )}
+      <div className={styles.checkoutLayout}>
+        {Object.values($cartItems).length ? (
+          <ul className={styles.list} role="list">
+            {Object.values($cartItems).map((cartItem) => (
+              <li className={styles.listItem}>
+                <img
+                  className={styles.listItemImg}
+                  src={cartItem.imageUrl}
+                  alt={cartItem.name}
+                />
+                <div>
+                  <h3>{cartItem.name}</h3>
+                  <p>Quantity: {cartItem.quantity}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Your cart is empty!</p>
+        )}
+
+        <button className={styles.checkoutButton}>Checkout</button>
+      </div>
     </aside>
   );
 }
