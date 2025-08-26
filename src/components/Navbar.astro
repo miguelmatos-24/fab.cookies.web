@@ -32,19 +32,16 @@ const links = [
 <MobileNavLinks client:load />
 
 <script type="module">
-  const navbar = document.getElementById("navbar");
-
-  window.addEventListener("scroll", () => {
+  function updateScrollClass() {
     if (window.scrollY > 0) {
-      if (!navbar.classList.contains("scrolled")) {
-        navbar.classList.add("scrolled");
-      }
+      document.body.classList.add("scrolled");
     } else {
-      if (navbar.classList.contains("scrolled")) {
-        navbar.classList.remove("scrolled");
-      }
+      document.body.classList.remove("scrolled");
     }
-  });
+  }
+
+  window.addEventListener("scroll", updateScrollClass);
+  updateScrollClass(); 
 </script>
 
 <style>
@@ -80,7 +77,7 @@ const links = [
     background-color: transparent;
   }
 
-  #navbar.scrolled {
+  body.scrolled #navbar {
     background-color: rgba(0, 0, 0, 0.6);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   }
