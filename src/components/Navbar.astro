@@ -1,5 +1,7 @@
 ---
+import Burger from "./Burger";
 import CartFlyoutToggle from "./CartFlyOutToggle";
+import MobileNavLinks from "./MobileNavLinks";
 
 const links = [
   { href: "/", text: "Home" },
@@ -14,7 +16,6 @@ const links = [
     {
       links.map((link) => (
         <li>
-          {" "}
           <a href={link.href}>{link.text}</a>
         </li>
       ))
@@ -22,6 +23,13 @@ const links = [
   </ul>
   <CartFlyoutToggle client:load />
 </nav>
+
+<div id="mobile-placeholder">
+  <CartFlyoutToggle client:load />
+  <Burger client:load />
+</div>
+
+<MobileNavLinks client:load />
 
 <script type="module">
   const navbar = document.getElementById("navbar");
@@ -75,5 +83,24 @@ const links = [
   #navbar.scrolled {
     background-color: rgba(0, 0, 0, 0.6);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  #mobile-placeholder {
+    display: none;
+    color: #ffebc5;
+    z-index: 100;
+    align-self: end;
+    margin-right: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    #mobile-placeholder {
+      display: flex;
+    }
+    nav {
+      display: none;
+    }
   }
 </style>
