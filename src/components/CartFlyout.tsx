@@ -1,6 +1,8 @@
 import { useStore } from "@nanostores/preact";
 import { cartItems, isCartOpen, totalCart } from "../stores/cartStore";
 import styles from "./CartFlyout.module.css";
+import Plus from "./Plus";
+import Minus from "./Minus";
 
 export default function CartFlyout() {
   const $isCartOpen = useStore(isCartOpen);
@@ -22,7 +24,14 @@ export default function CartFlyout() {
                   />
                   <div>
                     <h3>{cartItem.name}</h3>
-                    <p>Quantity: {cartItem.quantity}</p>
+                    <div className={styles.quantityDisplay}>
+                      <p>Quantity:</p>
+                      <div className={styles.quantity}>
+                        <Plus item={cartItem} />
+                        <span> {cartItem.quantity}</span>
+                        <Minus item={cartItem} />
+                      </div>
+                    </div>
                   </div>
                 </li>
               ))}
@@ -36,7 +45,9 @@ export default function CartFlyout() {
             <p>Total:</p>
             <p>{total}€</p>
           </div>
-          <button className={styles.checkoutButton}><a href="/checkout">Checkout</a></button>
+          <button className={styles.checkoutButton}>
+            <a href="/checkout">Checkout</a>
+          </button>
         </div>
       </div>
     </aside>
