@@ -1,0 +1,15 @@
+.buttonStyle {
+  display: flex;
+  justify-content: center;
+  background: #c46d1b;
+  border: none;
+  border-radius: 4px;
+  padding: 0.2rem;
+  font-size: 50px;
+  width: 2rem;
+  height: 2rem;
+}
+
+.icon {
+  margin: 0;
+}

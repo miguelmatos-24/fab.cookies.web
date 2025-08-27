@@ -46,20 +46,31 @@
   padding: 10px;
   margin-top: 10px;
   width: 100%;
-  a{
+  a {
     text-decoration: none;
     color: #ffebc5;
   }
 }
 
-
-.total{
+.total {
   border-top: dashed;
   border-width: 0.5px;
   width: 100%;
 }
 
-.subTotal{
+.subTotal {
   display: flex;
   justify-content: space-between;
+}
+
+.quantity {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.quantityDisplay {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }

@@ -25,7 +25,7 @@ export function addCartItem({ name, price, imageUrl }: CartItemDisplayInfo) {
       quantity: existingEntry.quantity + 1,
     });
     cartCounter.set(cartCounter.get() + 1);
-    totalCart.set(totalCart.get() + parseInt(price))
+    totalCart.set(totalCart.get() + parseInt(price));
   } else {
     cartItems.setKey(name, {
       name,
@@ -34,6 +34,29 @@ export function addCartItem({ name, price, imageUrl }: CartItemDisplayInfo) {
       quantity: 1,
     });
     cartCounter.set(cartCounter.get() + 1);
-    totalCart.set(totalCart.get() + parseInt(price))
+    totalCart.set(totalCart.get() + parseInt(price));
+  }
+}
+
+export function removeCartItem({ name, price }: CartItemDisplayInfo) {
+  const existingEntry = cartItems.get()[name];
+  if (existingEntry) {
+    const newQuantity = existingEntry.quantity - 1;
+
+    if (newQuantity <= 0) {
+      // Remove item completely by creating a new object without the key
+      const { [name]: _, ...rest } = cartItems.get();
+      cartItems.set(rest);
+    } else {
+      // Otherwise, just update the quantity
+      cartItems.setKey(name, {
+        ...existingEntry,
+        quantity: newQuantity,
+      });
+    }
+
+    // Update counters
+    cartCounter.set(cartCounter.get() - 1);
+    totalCart.set(totalCart.get() - parseInt(price));
   }
 }
